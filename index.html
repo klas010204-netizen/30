@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Saniye İzleme Onayı</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 30px; background: #1c1c1e; color: white; }
+        .timer { font-size: 48px; font-weight: bold; color: #34c759; margin: 20px 0; }
+        .box { background: #2c2c2e; padding: 20px; border-radius: 12px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h2>Kanal İnceleme Ekranı</h2>
+    <p>Linkinizin paylaşılması için lütfen bu ekranı kapatmadan 30 saniye bekleyin.</p>
+
+    <div class="box">
+        <p><strong>Sponsor Kanal / İçerik Alanı</strong></p>
+        <p>Buraya kanal tanıtımınız veya videonuz gelecek.</p>
+    </div>
+
+    <div class="timer" id="sayac">30</div>
+    <p id="durum">Süre işliyor...</p>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        let kalanSure = 30;
+        const sayacEl = document.getElementById("sayac");
+        const durumEl = document.getElementById("durum");
+
+        const zamanlayici = setInterval(() => {
+            kalanSure--;
+            sayacEl.innerText = kalanSure;
+
+            if (kalanSure <= 0) {
+                clearInterval(zamanlayici);
+                durumEl.innerText = "Süre tamamlandı! Onay gönderiliyor...";
+                tg.sendData("IZLEME_TAMAMLANDI");
+                tg.close();
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
